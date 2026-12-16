@@ -1,6 +1,6 @@
 # Mahin Raza — DevOps & Cloud Engineering Blog
 
-Personal engineering blog covering **AWS, Kubernetes, Observability, OpenTelemetry, Prometheus, Incident Response, and Site Reliability Engineering**, built with **Astro + Tailwind CSS** and deployed as a static site on **Cloudflare Pages** at [`https://blog.mahinraza.online`](https://blog.mahinraza.online).
+Personal engineering blog covering **AWS, Kubernetes, Observability, OpenTelemetry, Prometheus, Incident Response, and Site Reliability Engineering**, built with **Astro + Tailwind CSS** and deployed as a static site on **Cloudflare Pages** at [`https://blogs.mahinraza.com`](https://blogs.mahinraza.com).
 
 ---
 
@@ -144,7 +144,7 @@ git push
 
 **What happens automatically after `git push`:**
 1. **GitHub CI ([`.github/workflows/ci.yml`](./.github/workflows/ci.yml)):** Validates all posts (checks titles, dates, tags, balanced code fences, and relative image paths) and runs a test Astro build.
-2. **Cloudflare Pages:** Builds `npm run build` and deploys the updated static site, RSS feed, search index, and sitemap to `https://blog.mahinraza.online`.
+2. **Cloudflare Pages:** Builds `npm run build` and deploys the updated static site, RSS feed, search index, and sitemap to `https://blogs.mahinraza.com`.
 
 ---
 
@@ -270,7 +270,7 @@ Every post belongs to **one category**. If you omit `category:` in frontmatter, 
 - **Site Title, Domain, Bio, Portfolio & GitHub URLs:** Edit [`src/lib/site.ts`](./src/lib/site.ts) (`SITE_CONFIG`).
 - **Author Profiles:** Edit [`Authors.json`](./Authors.json).
 - **Dark / Light Theme:** Defaults to **Dark Mode** (`#0b1120`) with a persistent Sun/Moon toggle in [`src/components/Header.astro`](./src/components/Header.astro) (`localStorage` key `'theme-preference'`) and zero-FOUC initialization in [`src/layouts/BaseLayout.astro`](./src/layouts/BaseLayout.astro).
-- **Blog Comments (Giscus / GitHub Discussions):** Configured in [`src/lib/site.ts`](./src/lib/site.ts) (`SITE_CONFIG.comments`) and [`src/components/Comments.astro`](./src/components/Comments.astro). Enable **Discussions** on `Mahin556/blog.mahinraza.online`, install the [giscus GitHub App](https://github.com/apps/giscus), grab your IDs from [giscus.app](https://giscus.app), and set `PUBLIC_GISCUS_REPO_ID` + `PUBLIC_GISCUS_CATEGORY_ID` in `.env` / Cloudflare Pages environment variables (or directly in `src/lib/site.ts`).
+- **Blog Comments (Giscus / GitHub Discussions):** Configured in [`src/lib/site.ts`](./src/lib/site.ts) (`SITE_CONFIG.comments`) and [`src/components/Comments.astro`](./src/components/Comments.astro). Enable **Discussions** on `Mahin556/blogs.mahinraza.com`, install the [giscus GitHub App](https://github.com/apps/giscus), grab your IDs from [giscus.app](https://giscus.app), and set `PUBLIC_GISCUS_REPO_ID` + `PUBLIC_GISCUS_CATEGORY_ID` in `.env` / Cloudflare Pages environment variables (or directly in `src/lib/site.ts`).
 - **Theme Colors & Card/Tag Accents:** Edit [`src/lib/colors.ts`](./src/lib/colors.ts) and [`src/styles/global.css`](./src/styles/global.css).
 - **Favicon:** Edit [`public/favicon.svg`](./public/favicon.svg).
 
@@ -339,7 +339,7 @@ npm run generate-social-image
 ## 10. Deploying to Cloudflare Pages
 
 1. Sign in to the [Cloudflare Dashboard](https://dash.cloudflare.com/) → **Workers & Pages** → **Create** → **Pages** → **Connect to Git**.
-2. Select the `Mahin556/blog.mahinraza.online` GitHub repository.
+2. Select the `Mahin556/blogs.mahinraza.com` GitHub repository.
 3. Configure build settings:
    - **Production branch:** `main` (or `master`)
    - **Framework preset:** `Astro`
@@ -347,4 +347,4 @@ npm run generate-social-image
    - **Build output directory:** `dist`
    - **Environment variable:** `NODE_VERSION` = `20`
 4. Click **Save and Deploy**.
-5. Under **Custom domains** → **Set up a custom domain**, attach **`blog.mahinraza.online`**.
+5. Under **Custom domains** → **Set up a custom domain**, attach **`blogs.mahinraza.com`**.

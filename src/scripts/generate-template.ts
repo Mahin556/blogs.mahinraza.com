@@ -105,7 +105,7 @@ function drawBrandFrame(ctx: SKRSContext2D) {
   // Footer metadata
   ctx.fillStyle = '#475569';
   ctx.font = '700 22px "Poppins"';
-  ctx.fillText('blog.mahinraza.online', 96, 604);
+  ctx.fillText('blogs.mahinraza.com', 96, 604);
 
   ctx.fillStyle = '#0f766e';
   ctx.font = '700 22px "Poppins"';

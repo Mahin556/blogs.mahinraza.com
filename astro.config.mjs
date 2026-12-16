@@ -2,7 +2,7 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
-  site: 'https://blog.mahinraza.online',
+  site: 'https://blogs.mahinraza.com',
   output: 'static',
   trailingSlash: 'ignore',
   integrations: [

@@ -20,7 +20,7 @@ Every single feature exposed in the VirtualBox graphical interface—plus dozens
 
 In this guide, we walk through provisioning a production-ready Linux virtual machine end-to-end from the terminal, dissect how `VBoxManage` separates offline hardware configuration (`modifyvm`) from live runtime control (`controlvm`), configure secure NAT port forwarding and multi-VM networks, and cover essential day-2 operations including snapshots, linked clones, headless execution, and clean teardown.
 
-> **Related Foundations:** New to Type 1 vs. Type 2 hypervisors, paravirtualized `virtio` drivers, or declarative VM automation? Pair this guide with [Virtualization, Virtual Machines, and Hypervisors: A Practical Guide](https://blog.mahinraza.online/posts/2026-11-17-virtualization-virtualMachine-and-hypervisor/) and [Vagrant Guide: Architecture, Installation, and Launching Your First VM](https://blog.mahinraza.online/posts/2026-11-17-vagrant-guide-part-1-architecture-installation-and-launching-your-first-vm/).
+> **Related Foundations:** New to Type 1 vs. Type 2 hypervisors, paravirtualized `virtio` drivers, or declarative VM automation? Pair this guide with [Virtualization, Virtual Machines, and Hypervisors: A Practical Guide](https://blogs.mahinraza.com/posts/2026-11-17-virtualization-virtualMachine-and-hypervisor/) and [Vagrant Guide: Architecture, Installation, and Launching Your First VM](https://blogs.mahinraza.com/posts/2026-11-17-vagrant-guide-part-1-architecture-installation-and-launching-your-first-vm/).
 
 ---
 

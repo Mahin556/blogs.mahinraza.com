@@ -1,5 +1,5 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://blog.mahinraza.online/sitemap-index.xml
-Host: https://blog.mahinraza.online
+Sitemap: https://blogs.mahinraza.com/sitemap-index.xml
+Host: https://blogs.mahinraza.com

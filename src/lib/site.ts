@@ -7,16 +7,16 @@ function readPublicEnv(key: string, fallback = ''): string {
 }
 
 export const SITE_CONFIG = {
-  siteUrl: 'https://blog.mahinraza.online',
+  siteUrl: 'https://blogs.mahinraza.com',
   title: 'DevOps, Cloud & Site Reliability',
   subtitle: '- Blog by Mahin Raza',
   brandName: 'Mahin Raza',
   shortRole: 'DevOps & Cloud Engineer',
   description:
     'Hands-on deep dives, troubleshooting notes, and architecture patterns across Cloud, Kubernetes, Infrastructure as Code, Observability, Linux, Security, and SRE.',
-  repoUrl: 'https://github.com/Mahin556/blog.mahinraza.online',
+  repoUrl: 'https://github.com/Mahin556/blogs.mahinraza.com',
   githubProfileUrl: 'https://github.com/Mahin556',
-  portfolioUrl: 'https://portfolio.mahinraza.online',
+  portfolioUrl: 'https://mahinraza.com',
   defaultOgImage: '/og-default.png',
   postsPerPage: 24,
   author: {
@@ -28,7 +28,7 @@ export const SITE_CONFIG = {
   },
   comments: {
     enabled: true,
-    repo: readPublicEnv('PUBLIC_GISCUS_REPO', 'Mahin556/blog.mahinraza.online'),
+    repo: readPublicEnv('PUBLIC_GISCUS_REPO', 'Mahin556/blogs.mahinraza.com'),
     repoId: readPublicEnv('PUBLIC_GISCUS_REPO_ID', ''),
     category: readPublicEnv('PUBLIC_GISCUS_CATEGORY', 'General'),
     categoryId: readPublicEnv('PUBLIC_GISCUS_CATEGORY_ID', ''),
@@ -38,6 +38,6 @@ export const SITE_CONFIG = {
     emitMetadata: '0',
     inputPosition: 'top',
     lang: 'en',
-    discussionsUrl: 'https://github.com/Mahin556/blog.mahinraza.online/discussions',
+    discussionsUrl: 'https://github.com/Mahin556/blogs.mahinraza.com/discussions',
   },
 } as const;

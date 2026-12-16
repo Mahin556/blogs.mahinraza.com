@@ -20,7 +20,7 @@ Spinning up a single virtual machine through a desktop GUI wizard takes ten minu
 
 In **Part 1** of this Vagrant series, we break down what Vagrant is, how its provider-and-box architecture works under the hood, how to install Vagrant and VirtualBox across Linux, macOS, and Windows, and how to build, network, and provision your first reproducible Ubuntu VM from scratch.
 
-> **Prerequisite Context:** If you want a refresher on how Host vs. Guest systems, hardware virtualization (`Intel VT-x` / `AMD-V`), and **Type 1 vs. Type 2 hypervisors** work beneath Vagrant, check out [Virtualization, Virtual Machines, and Hypervisors: A Practical Guide for Cloud & DevOps Engineers](https://blog.mahinraza.online/posts/2026-11-17-virtualization-virtualMachine-and-hypervisor/).
+> **Prerequisite Context:** If you want a refresher on how Host vs. Guest systems, hardware virtualization (`Intel VT-x` / `AMD-V`), and **Type 1 vs. Type 2 hypervisors** work beneath Vagrant, check out [Virtualization, Virtual Machines, and Hypervisors: A Practical Guide for Cloud & DevOps Engineers](https://blogs.mahinraza.com/posts/2026-11-17-virtualization-virtualMachine-and-hypervisor/).
 
 ---
 

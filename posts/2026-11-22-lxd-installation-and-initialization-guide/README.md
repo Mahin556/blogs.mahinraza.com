@@ -17,7 +17,7 @@ Before you can launch system containers with LXD, your Linux host needs three th
 
 This guide walks through installing and configuring LXD step by step—both interactively with `lxd init` and automatically using a YAML preseed file.
 
-> **Related Foundations:** New to how OS-level namespaces and `cgroups` compare to hardware hypervisors (`Intel VT-x` / `AMD-V`)? Pair this setup guide with [Virtualization, Virtual Machines, and Hypervisors: A Practical Guide](https://blog.mahinraza.online/posts/2026-11-17-virtualization-virtualMachine-and-hypervisor/) and [VirtualBox CLI Guide: Provisioning and Managing VMs with VBoxManage](https://blog.mahinraza.online/posts/2026-11-19-virtualbox-cli-vboxmanage/).
+> **Related Foundations:** New to how OS-level namespaces and `cgroups` compare to hardware hypervisors (`Intel VT-x` / `AMD-V`)? Pair this setup guide with [Virtualization, Virtual Machines, and Hypervisors: A Practical Guide](https://blogs.mahinraza.com/posts/2026-11-17-virtualization-virtualMachine-and-hypervisor/) and [VirtualBox CLI Guide: Provisioning and Managing VMs with VBoxManage](https://blogs.mahinraza.com/posts/2026-11-19-virtualbox-cli-vboxmanage/).
 
 ---
 

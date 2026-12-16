@@ -210,7 +210,7 @@ sudo iptables -I FORWARD -o br0 -m conntrack --ctstate RELATED,ESTABLISHED -j AC
 sudo ip netns exec "$NS1" ping -c 2 8.8.8.8
 ```
 
-*(Note: If you also want DNS hostname resolution like `curl https://mahinraza.online` inside `NS1`, create `/etc/netns/NS1/resolv.conf` containing `nameserver 8.8.8.8`—`ip netns exec` automatically bind-mounts `/etc/netns/<name>/resolv.conf` over `/etc/resolv.conf`!)*
+*(Note: If you also want DNS hostname resolution like `curl https://mahinraza.com` inside `NS1`, create `/etc/netns/NS1/resolv.conf` containing `nameserver 8.8.8.8`—`ip netns exec` automatically bind-mounts `/etc/netns/<name>/resolv.conf` over `/etc/resolv.conf`!)*
 
 ---
 

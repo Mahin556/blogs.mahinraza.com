@@ -19,7 +19,7 @@ Clicking through the Google Cloud Console wizard is great when exploring a new m
 
 Every single operation available on a **Google Cloud Compute Engine** virtual machine is exposed under **`gcloud compute`**. In this end-to-end reference guide, we cover every stage of the VM lifecycle from initial project/zone setup and hardened VM creation to **Identity-Aware Proxy (IAP) SSH**, **live vs. offline mutations**, **zero-downtime disk expansion**, **snapshots & golden images**, **static IPs & firewall tags**, and **serial port troubleshooting**.
 
-> **Scaling Beyond Single VMs:** Once you are ready to turn a single VM blueprint into an autohealing, multi-zone fleet behind a global load balancer, pair this guide with [Deploying High-Availability Web Apps on GCP with Managed Instance Groups, Autoscaling, and Load Balancing](https://blog.mahinraza.online/posts/2026-11-30-gcp-mig-autoscaling-load-balancer-guide/).
+> **Scaling Beyond Single VMs:** Once you are ready to turn a single VM blueprint into an autohealing, multi-zone fleet behind a global load balancer, pair this guide with [Deploying High-Availability Web Apps on GCP with Managed Instance Groups, Autoscaling, and Load Balancing](https://blogs.mahinraza.com/posts/2026-11-30-gcp-mig-autoscaling-load-balancer-guide/).
 
 ---
 

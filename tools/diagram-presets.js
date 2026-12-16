@@ -1,4 +1,4 @@
-// Built-in Starter Templates for blog.mahinraza.online Visual Diagram Studio
+// Built-in Starter Templates for blogs.mahinraza.com Visual Diagram Studio
 window.DIAGRAM_PRESETS = {
   // =========================================================================
   // 1. VIRTUALIZATION & LINUX SYSTEMS
@@ -198,8 +198,8 @@ window.DIAGRAM_PRESETS = {
     rightArrow: 'Pod IP',
     rightHeader: '3. Backend Services & Pods',
     leftCards: [
-      { title: 'api.mahinraza.online', sub: 'Mobile & Web Clients', code: 'GET /v1/orders' },
-      { title: 'auth.mahinraza.online', sub: 'OIDC Login Traffic', code: 'POST /oauth/token' },
+      { title: 'api.mahinraza.com', sub: 'Mobile & Web Clients', code: 'GET /v1/orders' },
+      { title: 'auth.mahinraza.com', sub: 'OIDC Login Traffic', code: 'POST /oauth/token' },
       { title: 'Cloudflare / AWS NLB', sub: 'External L4 Entrypoint', code: ' LoadBalancer VIP' }
     ],
     rightCards: [
@@ -551,10 +551,10 @@ window.DIAGRAM_PRESETS = {
     fileName: 'dns-tls13-handshake-sequence',
     actors: ['Linux Client', 'Recursive DNS', 'Edge Server (:443)'],
     messages: [
-      { from: 0, to: 1, label: '1. UDP/53 Query: A blog.mahinraza.online?', code: 'Checks /etc/hosts & local stub cache first', dashed: false },
-      { from: 1, to: 0, label: '2. DNS Answer: 104.21.x.x (TTL 300s)', code: 'Resolved via Root -> .online -> Cloudflare NS', dashed: true },
+      { from: 0, to: 1, label: '1. UDP/53 Query: A blogs.mahinraza.com?', code: 'Checks /etc/hosts & local stub cache first', dashed: false },
+      { from: 1, to: 0, label: '2. DNS Answer: 104.21.x.x (TTL 300s)', code: 'Resolved via Root -> .com -> Cloudflare NS', dashed: true },
       { from: 0, to: 2, label: '3. TCP SYN -> SYN-ACK -> ACK', code: '1st Network Round-Trip (TCP 3-way)', dashed: false },
-      { from: 0, to: 2, label: '4. TLS 1.3 ClientHello + KeyShare (X25519)', code: 'SNI: blog.mahinraza.online + ALPN h2', dashed: false },
+      { from: 0, to: 2, label: '4. TLS 1.3 ClientHello + KeyShare (X25519)', code: 'SNI: blogs.mahinraza.com + ALPN h2', dashed: false },
       { from: 2, to: 0, label: '5. ServerHello + Cert + Finished', code: 'Ephemeral forward-secret session keys ready', dashed: true },
       { from: 0, to: 2, label: '6. Encrypted HTTP/2 GET /posts/...', code: 'Application data flows over AEAD cipher', dashed: false }
     ]

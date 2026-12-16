@@ -268,6 +268,9 @@ Notice something convenient right away: **encrypting never asks for your passphr
 ### Encrypt a Single File to Yourself
 
 ```bash
+echo "Hello, this is a secret message!" > file.txt
+```
+```bash
 # 1. Binary output -> creates file.txt.gpg
 gpg --encrypt --recipient mahinraza317@gmail.com file.txt
 

@@ -1,4 +1,4 @@
-// Pure Branded Vector SVG Rendering Engines (10 Layouts) for blog.mahinraza.online
+// Pure Branded Vector SVG Rendering Engines (10 Layouts) for blogs.mahinraza.com
 (function () {
   function escXml(str) {
     return String(str ?? '')
