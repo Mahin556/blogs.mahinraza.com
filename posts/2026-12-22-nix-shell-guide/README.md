@@ -1,6 +1,6 @@
 ---
 title: "Nix Shell Complete Guide: Temporary Tools and Reproducible Dev Environments Explained Simply"
-description: "A simple, beginner-friendly guide to nix-shell—learn how to try CLI tools without installing them globally, use Bash with Nix, create shareable project environments with shell.nix, lock exact package versions, automate setup with direnv, and understand nix-shell vs. nix develop."
+description: "A simple, beginner friendly guide to nix-shell, learn how to try CLI tools without installing them globally, use Bash with Nix, create shareable project environments with shell.nix, lock exact package versions, automate setup with direnv, and understand nix-shell vs. nix develop."
 date: 2026-12-22
 tags:
   - Nix
@@ -171,34 +171,80 @@ Inside that shell, `python3 -c "import requests, rich; print('Ready!')"` works i
 
 ---
 
-## 4. Impure vs. Pure Shells (`--pure`)
+## 4. Impure vs. Pure Shells (**`--pure`**)
 
-By default, `nix-shell` runs in **impure** mode. Despite the scary-sounding name, "impure" is usually what you *want* during everyday work!
+By default, `nix-shell` runs in **impure mode**. This is usually the best choice for everyday development because you can use both Nix packages and your existing system tools.
 
-| Mode | Command | What Can You Access Inside the Shell? | Best Used For |
-| :--- | :--- | :--- | :--- |
-| **Impure *(Default)*** | `nix-shell -p nodejs_22` | Your requested Nix tools **PLUS** everything already installed on your laptop (`git`, `vim`, `code`, `docker`, env vars) | **95% of daily coding**—convenient and comfortable |
-| **Pure** | `nix-shell --pure -p nodejs_22` | **ONLY** the exact packages you listed (hides your laptop's global tools and clears most environment variables) | **Testing CI scripts & onboarding**—proves your project has zero hidden dependencies |
+#### Impure Mode (Default)
 
-### Seeing `--pure` in Action
+**Command:**
+```
+nix-shell -p nodejs_22
+```
 
-Imagine `git` is installed globally on your laptop, and you start a `--pure` shell that only asks for `nodejs_22`:
+**What can you access?**
+- Nix packages you requested, such as Node.js 22.
+- Tools already installed on your system, such as `git`, `vim`, `docker`, and `code`.
+- Most of your existing environment variables.
 
-```bash
+**Best used for:** Everyday development, where you want to use Nix packages without losing access to your existing tools.
+
+#### Pure Mode
+
+**Command:**
+```
 nix-shell --pure -p nodejs_22
 ```
 
-Inside this pure shell:
-- `node --version` works (`v22.x.x`).
-- `git --version` says **`command not found`**—even though Git is installed on your laptop!
+**What can you access?**
+- Nix packages you explicitly requested.
+- A limited set of environment variables and system paths.
+- Your globally installed tools are generally not available unless you add them to the shell.
 
-> **Why Is `--pure` So Useful?** Have you ever written a setup guide or CI script thinking you listed all required tools, only for a new teammate to say *"Hey, your script failed because `unzip` and `jq` aren't installed"*? Running your build inside `nix-shell --pure` catches every single missing tool immediately!
+**Best used for:** Testing projects and CI pipelines to check whether all required tools are properly defined.
 
-**Handy Tip (`--keep`):** If you use `--pure` but still want to pass one specific environment variable from your host machine (such as `AWS_PROFILE` or `EDITOR`), use `--keep`:
+> **Key Difference:** Impure mode uses your existing system environment along with Nix packages. Pure mode provides a cleaner environment with fewer dependencies on your system.
 
-```bash
+**Note:** Pure mode does not provide complete isolation like Docker. It mainly controls environment variables and the executable search path (`PATH`).
+
+### **Seeing&#x20;**`--pure`**&#x20;in Action**
+
+Imagine Git is already installed on your laptop, but you start a pure shell with only Node.js 22:
+
+```
+nix-shell --pure -p nodejs_22
+```
+
+Inside this shell:
+
+- `node --version` works because Node.js is provided by Nix.
+- `git --version` returns `command not found` because Git was not included in the shell.
+
+This happens even though Git is installed on your laptop.
+
+> **Why is&#x20;**`--pure`**&#x20;useful?**
+
+Suppose you create a setup guide or CI script that works perfectly on your machine. However, when a teammate runs it, they get errors because tools like `unzip` or `jq` are missing.
+
+Using `nix-shell --pure` helps catch these missing dependencies before sharing your project.
+
+### Handy Tip: Keeping Environment Variables (**`--keep`**)
+
+Sometimes you want a pure shell but still need a specific environment variable from your system.
+
+You can use `--keep` to pass that variable into the shell.
+
+**Example:**
+```
 nix-shell --pure --keep AWS_PROFILE -p awscli2
 ```
+
+This command:
+- Starts a pure shell.
+- Makes `awscli2` available.
+- Keeps the `AWS_PROFILE` environment variable from your host system.
+
+This is useful when you need specific settings from your normal environment without bringing in everything.
 
 ---
 
@@ -225,12 +271,12 @@ pkgs.mkShell {
 }
 ```
 
-Don't worry if you have never seen the Nix language before—here is what those few lines mean in plain English:
+Don't worry if you have never seen the Nix language before, here is what those few lines mean in plain English:
 
 1. **`{ pkgs ? import <nixpkgs> {} }:`** — *"Load the Nixpkgs package catalog and call it `pkgs`."*
 2. **`pkgs.mkShell { ... }`** — *"Create a shell environment with the settings inside these curly braces."*
 3. **`packages = with pkgs; [ ... ];`** — *"Install these tools inside the shell."* (`with pkgs;` just saves you from typing `pkgs.nodejs_22`, `pkgs.jq`, `pkgs.ripgrep` over and over.)
-   - *Note:* In older blog posts, you might see `buildInputs = [ ... ];` or `nativeBuildInputs = [ ... ];` instead of `packages = [ ... ];`. Inside `mkShell`, they all do the same job—`packages` is simply the cleanest, easiest-to-read modern name!
+   - *Note:* In older blog posts, you might see `buildInputs = [ ... ];` or `nativeBuildInputs = [ ... ];` instead of `packages = [ ... ];`. Inside `mkShell`, they all do the same job, `packages` is simply the cleanest, easiest-to-read modern name!
 
 Now run `nix-shell` in that directory:
 
@@ -395,7 +441,7 @@ nix-prefetch-url --unpack https://github.com/NixOS/nixpkgs/archive/55d15ad12a74e
 
 ## 7. How `nix-shell` Uses Bash as Its Shell
 
-Whenever you spin up `nix-shell`, your prompt changes to `[nix-shell:~]$`—even if your normal terminal uses **Zsh** or **Fish**.
+Whenever you spin up `nix-shell`, your prompt changes to `[nix-shell:~]$` even if your normal terminal uses **Zsh** or **Fish**.
 
 That happens because Nix's internal setup scripts and `shellHook` are written in **Bash**. Instead of modifying your current terminal, `nix-shell` starts a **temporary child GNU Bash 5+ shell** from `/nix/store` on top of your session, and closes it cleanly when you type `exit`.
 
