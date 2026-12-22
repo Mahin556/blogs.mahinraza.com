@@ -8,8 +8,6 @@ export const GET: APIRoute = () => {
     slug: post.slug,
     title: post.title,
     description: post.description,
-    category: post.category,
-    categorySlug: post.categorySlug,
     tags: post.tags,
     formattedDate: post.formattedDate,
     ...(post.isUpdated && post.formattedUpdatedDate

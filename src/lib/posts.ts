@@ -27,8 +27,6 @@ export interface BlogPost {
   /** True when the post has an explicit `updated` date or a later Git modification commit */
   isUpdated: boolean;
   tags: string[];
-  category: string;
-  categorySlug: string;
   author: PostAuthor;
   body: string;
   readingTimeMinutes: number;
@@ -59,131 +57,6 @@ interface AuthorsMap {
 const ROOT_DIR = process.cwd();
 const POSTS_DIR = path.join(ROOT_DIR, 'posts');
 const AUTHORS_PATH = path.join(ROOT_DIR, 'Authors.json');
-
-const CATEGORY_DEFINITIONS: Array<{
-  name: string;
-  description: string;
-  keywords: string[];
-}> = [
-  {
-    name: 'Kubernetes & Containers',
-    description: 'Cluster operations, EKS, CSI storage drivers, autoscaling, and container workloads.',
-    keywords: [
-      'kubernetes',
-      'eks',
-      'k8s',
-      'docker',
-      'container',
-      'csi driver',
-      'autoscaling',
-      'helm',
-      'pod',
-      'microk8s',
-    ],
-  },
-  {
-    name: 'Cloud & Storage',
-    description: 'AWS architecture, Elastic File System (EFS), IAM, cloud networking, storage throughput, and migrations.',
-    keywords: [
-      'aws',
-      'efs',
-      'cloud',
-      's3',
-      'ec2',
-      'lambda',
-      'iam',
-      'nfs',
-      'storage',
-      'datasync',
-      'migration',
-      'encryption',
-      'fips',
-      'cloudwatch',
-      'sqs',
-      'replication',
-      'lifecycle management',
-    ],
-  },
-  {
-    name: 'Observability & Tracing',
-    description: 'OpenTelemetry, Prometheus, PromQL, distributed tracing, metrics cardinality, and telemetry pipelines.',
-    keywords: [
-      'opentelemetry',
-      'distributed tracing',
-      'tracing',
-      'prometheus',
-      'promql',
-      'monitoring',
-      'observability',
-      'exemplars',
-      'cardinality',
-      'sampling',
-      'red metrics',
-      'logging',
-      'exporter',
-      'remote write',
-      'span links',
-      'context propagation',
-      'instrumentation',
-      'dashboard',
-      'cost optimization',
-      'counter',
-      'pushgateway',
-      'heartbeat',
-    ],
-  },
-  {
-    name: 'SRE & Incident Response',
-    description: 'SLIs/SLOs, alerting strategy, on-call readiness, incident command, chaos drills, and reliability engineering.',
-    keywords: [
-      'incident response',
-      'incident management',
-      'sre',
-      'site reliability engineering',
-      'sli',
-      'slo',
-      'alerting',
-      'alertmanager',
-      'chaos engineering',
-      'on-call',
-      'reliability',
-      'high availability',
-      'disaster recovery',
-      'troubleshooting',
-      'customer support',
-    ],
-  },
-  {
-    name: 'Security & Networking',
-    description: 'Authentication, OAuth, zero-trust boundaries, TLS, DNS debugging, and infrastructure security.',
-    keywords: [
-      'security',
-      'oauth',
-      'authentication',
-      'authorization',
-      'pkce',
-      'dns',
-      'networking',
-      'tls',
-      'owasp',
-    ],
-  },
-  {
-    name: 'Platform & Systems Engineering',
-    description: 'Linux internals, performance engineering, queues, async architectures, and backend reliability.',
-    keywords: [
-      'linux',
-      'performance',
-      'python',
-      'async',
-      'api',
-      'batch job',
-      'queue',
-      'message queue',
-      'http',
-    ],
-  },
-];
 
 export function slugifyTerm(term: string): string {
   return term
@@ -256,34 +129,6 @@ function resolveAuthor(rawAuthor: string | undefined, authorsMap: AuthorsMap): P
       ? `https://avatars.githubusercontent.com/${handleOrName}?s=160`
       : SITE_CONFIG.author.avatarUrl,
   };
-}
-
-function inferCategory(explicitCategory: string | undefined, tags: string[]): string {
-  if (explicitCategory && explicitCategory.trim()) {
-    return explicitCategory.trim();
-  }
-
-  const lowerTags = tags.map((t) => t.toLowerCase().trim());
-
-  // Score each category by matching tags (earlier tags carry slightly higher weight)
-  let bestCategory = 'Platform & Systems Engineering';
-  let bestScore = 0;
-
-  for (const def of CATEGORY_DEFINITIONS) {
-    let score = 0;
-    lowerTags.forEach((tag, idx) => {
-      const weight = idx === 0 ? 3 : idx === 1 ? 2 : 1.5;
-      if (def.keywords.includes(tag)) {
-        score += weight;
-      }
-    });
-    if (score > bestScore) {
-      bestScore = score;
-      bestCategory = def.name;
-    }
-  }
-
-  return bestCategory;
 }
 
 function formatDateDisplay(date: Date): string {
@@ -420,7 +265,6 @@ function parsePostFile(
   let title = typeof fm.title === 'string' ? fm.title.trim() : '';
   let description = typeof fm.description === 'string' ? fm.description.trim() : '';
   let rawAuthor = typeof fm.author === 'string' ? fm.author.trim() : '';
-  let rawCategory = typeof fm.category === 'string' ? fm.category.trim() : '';
   let rawUpdated: unknown =
     fm.updated ?? fm.updatedDate ?? fm.lastUpdated ?? fm.lastmod ?? fm.modified;
   let rawComments: unknown = fm.comments;
@@ -465,7 +309,6 @@ function parsePostFile(
         continue;
       }
       if (/^Category:\s*/i.test(trimmed)) {
-        if (!rawCategory) rawCategory = trimmed.replace(/^Category:\s*/i, '').trim();
         continue;
       }
       if (/^Description:\s*/i.test(trimmed)) {
@@ -521,8 +364,6 @@ function parsePostFile(
     }
   }
 
-  const category = inferCategory(rawCategory, uniqueTags);
-  const categorySlug = slugifyTerm(category);
   const date = parseDateFromSlugOrFrontmatter(fm.date ?? fm.pubDate, slug, filePath);
   const formattedDate = formatDateDisplay(date);
   const author = resolveAuthor(rawAuthor, authorsMap);
@@ -606,8 +447,6 @@ function parsePostFile(
       : {}),
     isUpdated,
     tags: uniqueTags,
-    category,
-    categorySlug,
     author,
     body,
     readingTimeMinutes,
@@ -670,39 +509,6 @@ export function loadAllPosts(): BlogPost[] {
   return posts;
 }
 
-export function getAllCategories(): TaxonomyItem[] {
-  const posts = loadAllPosts();
-  const map = new Map<string, TaxonomyItem>();
-
-  for (const def of CATEGORY_DEFINITIONS) {
-    const slug = slugifyTerm(def.name);
-    map.set(slug, {
-      name: def.name,
-      slug,
-      count: 0,
-      description: def.description,
-    });
-  }
-
-  for (const post of posts) {
-    const existing = map.get(post.categorySlug);
-    if (existing) {
-      existing.count++;
-    } else {
-      map.set(post.categorySlug, {
-        name: post.category,
-        slug: post.categorySlug,
-        count: 1,
-        description: `Articles and blogs in ${post.category}.`,
-      });
-    }
-  }
-
-  return Array.from(map.values())
-    .filter((c) => c.count > 0)
-    .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
-}
-
 export function getAllTags(): TaxonomyItem[] {
   const posts = loadAllPosts();
   const map = new Map<string, TaxonomyItem>();
@@ -738,9 +544,6 @@ export function getRelatedPosts(current: BlogPost, limit = 4): BlogPost[] {
       let score = 0;
       for (const t of candidate.tags) {
         if (currentTags.has(t.toLowerCase())) score += 3;
-      }
-      if (candidate.categorySlug === current.categorySlug) {
-        score += 1.5;
       }
       return { candidate, score };
     })

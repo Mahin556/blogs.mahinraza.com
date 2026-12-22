@@ -4,10 +4,9 @@ import FeaturedPost from '../components/FeaturedPost.astro';
 import PostCard from '../components/PostCard.astro';
 import TagPills from '../components/TagPills.astro';
 import { SITE_CONFIG } from '../lib/site';
-import { loadAllPosts, getAllCategories, getAllTags } from '../lib/posts';
+import { loadAllPosts, getAllTags } from '../lib/posts';
 
 const allPosts = loadAllPosts();
-const categories = getAllCategories();
 const popularTags = getAllTags()
   .slice(0, 16)
   .map((t) => t.name);
@@ -162,27 +161,6 @@ const coreStack = [
           </div>
         </div>
       </div>
-
-      <!-- Category Filter Tabs -->
-      <div class="mt-6 sm:mt-8 pt-5 sm:pt-6 border-t border-slate-200/70 dark:border-slate-800/80 -mx-4 px-4 sm:mx-0 sm:px-0 flex items-center gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0 no-scrollbar">
-        <span class="mr-1 shrink-0 font-mono text-xs font-medium text-slate-400 dark:text-slate-500">Tracks:</span>
-        <a
-          href="/"
-          class="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-slate-900 dark:bg-teal-500/20 dark:border dark:border-teal-500/40 px-3 py-1.5 text-xs font-semibold text-white dark:text-teal-200"
-        >
-          <span>All</span>
-          <span class="font-mono text-[11px] text-teal-300 dark:text-teal-400">{allPosts.length}</span>
-        </a>
-        {categories.map((cat) => (
-          <a
-            href={`/category/${cat.slug}/`}
-            class="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/80 px-3 py-1.5 text-xs font-medium text-slate-600 dark:text-slate-300 hover:border-teal-300 dark:hover:border-teal-500/60 hover:bg-teal-50/70 dark:hover:bg-teal-950/50 hover:text-teal-800 dark:hover:text-teal-300 transition-colors"
-          >
-            <span>{cat.name}</span>
-            <span class="font-mono text-[11px] text-slate-400 dark:text-slate-500">{cat.count}</span>
-          </a>
-        ))}
-      </div>
     </div>
   </section>
 
@@ -206,12 +184,9 @@ const coreStack = [
             Recent Blogs
           </h2>
         </div>
-        <a
-          href="/categories/"
-          class="text-xs sm:text-sm font-semibold text-teal-700 dark:text-teal-400 hover:text-teal-800 dark:hover:text-teal-300 transition-colors"
-        >
-          View all categories &rarr;
-        </a>
+        <span class="font-mono text-xs text-slate-400 dark:text-slate-500">
+          {allPosts.length} {allPosts.length === 1 ? 'blog' : 'blogs'}
+        </span>
       </div>
 
       <div class="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">

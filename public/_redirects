@@ -5,3 +5,7 @@
 /blog/post/:slug/view /posts/:slug/ 301
 /blog/post/:slug /posts/:slug/ 301
 /blog/tag/:tag /tag/:tag/ 301
+/categories / 301
+/categories/ / 301
+/category/:slug / 301
+/category/:slug/ / 301

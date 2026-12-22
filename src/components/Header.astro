@@ -5,7 +5,6 @@ const pathname = Astro.url.pathname;
 
 const navLinks = [
   { href: '/', label: 'Blogs', active: pathname === '/' || pathname.startsWith('/page/') || pathname.startsWith('/posts/') },
-  { href: '/categories/', label: 'Categories', active: pathname.startsWith('/categories') || pathname.startsWith('/category/') },
   { href: '/tags/', label: 'Topics', active: pathname.startsWith('/tags') || pathname.startsWith('/tag/') },
 ];
 ---

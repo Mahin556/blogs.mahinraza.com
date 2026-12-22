@@ -19,7 +19,7 @@
         <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z" />
       </svg>
       <label id="search-modal-label" for="search-modal-input" class="sr-only">
-        Search articles by title, tag, category, or topic
+        Search articles by title, tag, or topic
       </label>
       <input
         id="search-modal-input"
@@ -121,7 +121,6 @@
       let score = 0;
       const titleLower = item.title.toLowerCase();
       const descLower = item.description.toLowerCase();
-      const catLower = item.category.toLowerCase();
       const tagsLower = item.tags.map((t) => t.toLowerCase());
 
       for (const term of terms) {
@@ -132,10 +131,6 @@
         }
         if (tagsLower.some((t) => t.includes(term))) {
           score += 6;
-          matchedTerm = true;
-        }
-        if (catLower.includes(term)) {
-          score += 4;
           matchedTerm = true;
         }
         if (descLower.includes(term)) {
@@ -214,10 +209,7 @@
               '" class="block rounded-lg border p-3 sm:p-3.5 transition-colors ' +
               activeClass +
               '">' +
-              '<div class="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 text-xs text-slate-500 dark:text-slate-400 mb-1">' +
-              '<span class="font-medium text-teal-700 dark:text-teal-400">' +
-              escapeHtml(item.category) +
-              '</span>' +
+              '<div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-slate-500 dark:text-slate-400 mb-1">' +
               '<span class="font-mono text-[11px] text-slate-400 dark:text-slate-500">' +
               escapeHtml(item.formattedDate) +
               (item.formattedUpdatedDate

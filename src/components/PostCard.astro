@@ -14,8 +14,7 @@ const accent = getCardAccent(index);
 
 <article
   data-post-card
-  data-category={post.categorySlug}
-  data-search={`${post.title} ${post.description} ${post.category} ${post.tags.join(' ')}`.toLowerCase()}
+  data-search={`${post.title} ${post.description} ${post.tags.join(' ')}`.toLowerCase()}
   class={`group relative flex flex-col justify-between overflow-hidden rounded-xl border border-slate-200/90 dark:border-slate-800/90 bg-white dark:bg-slate-900/85 p-5 sm:p-6 shadow-[0_1px_3px_rgba(15,23,42,0.03)] dark:shadow-[0_2px_10px_rgba(2,6,23,0.35)] transition-all duration-200 hover:-translate-y-0.5 ${accent.cardHover}`}
 >
   <!-- Crisp top accent indicator on hover -->
@@ -25,14 +24,8 @@ const accent = getCardAccent(index);
   ></div>
 
   <div class="flex min-w-0 flex-col flex-1">
-    <!-- Category + Date -->
-    <div class="flex items-center justify-between gap-2 text-xs">
-      <a
-        href={`/category/${post.categorySlug}/`}
-        class="inline-flex min-w-0 items-center rounded-md border border-slate-200/80 dark:border-slate-700/80 bg-slate-50 dark:bg-slate-800/80 px-2 py-0.5 font-medium text-slate-700 dark:text-slate-300 hover:border-teal-300 dark:hover:border-teal-500/60 hover:bg-teal-50 dark:hover:bg-teal-950/60 hover:text-teal-800 dark:hover:text-teal-300 transition-colors truncate"
-      >
-        <span class="truncate">{post.category}</span>
-      </a>
+    <!-- Date -->
+    <div class="flex items-center gap-2 text-xs">
       {post.isUpdated && post.formattedUpdatedDate ? (
         <time
           datetime={post.updatedDateISO}
