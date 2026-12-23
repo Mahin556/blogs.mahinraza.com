@@ -1,7 +1,7 @@
 ---
 title: "Taskfile Complete Guide: A Simpler, Modern Replacement for Makefile and Local-to-CI Pipelines"
 description: "A detailed, beginner friendly guide to Task (Taskfile.yml). Learn why Makefile frustrates modern DevOps teams, how to run identical tasks locally and in CI/CD, use variables, parallel dependencies vs. sequential steps, loops, dry runs, file watchers, and honest pros and cons."
-date: 2026-12-22
+date: 2026-12-23
 tags:
   - Taskfile
   - Make
