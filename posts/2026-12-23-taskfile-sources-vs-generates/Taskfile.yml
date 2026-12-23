@@ -1,0 +1,34 @@
+# Taskfile.yml
+version: '3'
+
+interval: 500ms # Global default watch interval (default is 100ms)
+
+tasks:
+  build:
+    desc: Compile binary only when Go source files change
+    sources:
+      - src/**/*.go
+    generates:
+      - bin/app
+    cmds:
+      - mkdir -p bin
+      - go build -o bin/app ./src
+
+  test:
+    desc: Build (if needed) and run tests
+    method: none          # Never skip running tests!
+    interval: 5s          # Per-task watch interval (wait 5s between runs)
+    deps:
+      - build
+    sources:
+      - src/**/*.go
+      - tests/**/*.yaml
+    cmds:
+      - ./bin/app --check
+      - echo "Running test suite against ./tests..."
+
+  test-watch:
+    desc: Continuously watch files and re-run tests on save
+    watch: true
+    cmds:
+      - task: test

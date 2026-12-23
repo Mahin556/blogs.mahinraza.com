@@ -1,0 +1,33 @@
+{
+  "$schema": "https://raw.githubusercontent.com/jetify-com/devbox/0.13.7/.schema/devbox.schema.json",
+  "packages": [
+    "kind@0.24.0",
+    "gh@2.58.0",
+    "kubectl@1.31.1",
+    "timoni@0.21.0",
+    "kubernetes-helm@3.16.2",
+    "go-task@3.39.2",
+    "jq@1.7.1"
+  ],
+  "env": {
+    "KUBECONFIG": "$PWD/.kube/config",
+    "APP_ENV": "local-dev"
+  },
+  "shell": {
+    "init_hook": [
+      "mkdir -p .kube",
+      "cat README.md"
+    ],
+    "scripts": {
+      "cluster-up": [
+        "task setup"
+      ],
+      "test": [
+        "task test"
+      ],
+      "destroy": [
+        "kind delete cluster"
+      ]
+    }
+  }
+}

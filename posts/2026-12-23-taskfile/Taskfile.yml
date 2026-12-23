@@ -1,0 +1,51 @@
+# Taskfile.yml
+version: '3'
+
+tasks:
+  package-generate:
+    desc: Generate deployment YAML manifests
+    summary: |
+      Builds the Crossplane module manifests using Timoni
+      and writes the output to manifests.yaml.
+    cmds:
+      - timoni build app ./package > manifests.yaml
+
+  package-apply:
+    desc: Apply generated manifests and wait for readiness
+    cmds:
+      - kubectl apply --filename manifests.yaml
+      - kubectl wait --for=condition=healthy providers.pkg.crossplane.io --all --timeout=5m
+
+  cluster-create:
+    desc: Create a local Kind cluster, install providers, and apply packages
+    vars:
+      TIMEOUT: 5m
+      PROVIDERS:
+        sh: ls -1 providers/*.yaml | grep -v config
+    deps:
+      - package-generate
+    cmds:
+      - kind create cluster --wait {{.TIMEOUT}}
+      - helm upgrade --install crossplane crossplane --repo https://charts.crossplane.io/stable --namespace crossplane-system --create-namespace --wait
+      - for: { var: PROVIDERS }
+        cmd: kubectl apply --filename {{.ITEM}}
+      - task: package-apply
+
+  test:
+    desc: Validate manifests and run integration tests
+    deps:
+      - package-generate
+    sources:
+      - package/**/*.cue
+      - tests/**/*.yaml
+    generates:
+      - manifests.yaml
+    interval: 20s
+    cmds:
+      - kubectl apply --filename manifests.yaml
+      - chainsaw test ./tests
+
+  cluster-destroy:
+    desc: Delete the local Kind Kubernetes cluster
+    cmds:
+      - kind delete cluster

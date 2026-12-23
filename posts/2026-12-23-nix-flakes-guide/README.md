@@ -443,6 +443,7 @@ Bookmark these commands for everyday Nix Flakes workflows:
 
 ## Further Reading & Official Resources
 
+- [Devbox Complete Guide: Reproducible Dev Environments Without Learning Nix](/posts/2026-12-22-devbox-guide)
 - [Nix Shell Complete Guide — Temporary Tools & `shell.nix` Basics](/posts/2026-12-22-nix-shell-guide)
 - [Nix Package Building Shells Explained: Compiling & Debugging Packages in `nix-shell` and Nix Flakes](/posts/2026-12-23-nix-package-building-shells-guide)
 - [NixOS Wiki — Flakes Overview & Schema Reference](https://nixos.wiki/wiki/Flakes)
