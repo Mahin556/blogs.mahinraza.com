@@ -399,6 +399,76 @@ nix-shell --run "check-cluster"
 
 ---
 
+### Complete `shell.nix` Walkthrough
+
+Here is a practical all-in-one `shell.nix` example that combines packages, `shellHook`, environment variables, and two super useful `mkShell` features you will see in real projects: **`inputsFrom`** and **`pkgs.lib.makeLibraryPath`**.
+
+```nix
+# shell.nix
+{ pkgs ? import <nixpkgs> {} }:
+
+pkgs.mkShell {
+  packages = [ pkgs.nodejs pkgs.python3 ];
+
+  inputsFrom = [ pkgs.bat ];
+
+  shellHook = ''
+    echo "welcome to the shell!"
+  '';
+
+  test = "AAAAAA";
+  ENVVAR = "testtt";
+
+  LD_LIBRARY_PATH =
+    "${pkgs.lib.makeLibraryPath [ pkgs.ncurses ]}";
+
+  RUST_BACKTRACE = 1;
+}
+```
+
+#### What Each New Line Does
+
+- **`packages = [ pkgs.nodejs pkgs.python3 ];`**
+  Installs Node.js and Python 3 into the shell. Writing `pkgs.nodejs` directly works the exact same way as `with pkgs; [ nodejs ]`.
+- **`inputsFrom = [ pkgs.bat ];`**
+  Pulls in all the **build dependencies** of an existing Nix package (`pkgs.bat`), without installing `bat` itself. Because `bat` is written in Rust, Nix automatically brings the Rust compiler (`rustc`) and `cargo` into your shell! This is great when you want to build or contribute to an open-source tool without looking up every compiler and library it needs.
+- **`shellHook`**
+  Prints `welcome to the shell!` automatically as soon as `nix-shell` starts.
+- **`test`, `ENVVAR`, and `RUST_BACKTRACE`**
+  Exports custom string and numeric variables directly into your shell environment (`echo "$test"`, `echo "$ENVVAR"`, `echo "$RUST_BACKTRACE"`).
+- **`LD_LIBRARY_PATH = "${pkgs.lib.makeLibraryPath [ pkgs.ncurses ]}";`**
+  Because Nix keeps libraries inside `/nix/store/` instead of `/usr/lib`, dynamically linked C libraries (like `ncurses`, `openssl`, or `zlib`) are not on a global library path by default. `pkgs.lib.makeLibraryPath` converts a list of Nix packages into a colon-separated `/nix/store/.../lib` path string so compiled programs, Rust crates, or Python wheels can find shared `.so` libraries at runtime.
+
+#### Testing It in Your Terminal
+
+Create a test folder, save the file above as `shell.nix`, and run `nix-shell`:
+
+```bash
+[user@host ~/test]$ touch shell.nix
+[user@host ~/test]$ nvim shell.nix
+
+[user@host ~/test]$ nix-shell
+welcome to the shell!
+
+# Provided by `packages`
+[nix-shell:~/test]$ node --version
+v20.15.1
+
+[nix-shell:~/test]$ python --version
+Python 3.12.4
+
+# Pulled in automatically as a build dependency of `pkgs.bat` via `inputsFrom`!
+[nix-shell:~/test]$ rustc --version
+rustc 1.80.1 (3f5fd8dd4 2024-08-06)
+
+# Exit the temporary shell: your host system stays completely clean
+[nix-shell:~/test]$ exit
+[user@host ~/test]$ node --version
+command not found
+```
+
+---
+
 ## 6. Pinning Exact Versions (True Reproducibility)
 
 There is one important catch with `<nixpkgs>` in the example above:
@@ -591,3 +661,4 @@ Bookmark this table for everyday work:
 - [NixOS Package Search (`search.nixos.org`)](https://search.nixos.org/packages)
 - [Nixhub.io — Find Historical Package Versions for Pinning](https://www.nixhub.io/)
 - [direnv + nix-direnv Integration Guide](https://github.com/nix-community/nix-direnv)
+- [Say Goodbye to Containers - Ephemeral Environments with Nix Shell](https://youtu.be/0ulldVwZiKA)
