@@ -403,3 +403,4 @@ Bookmark this comparison table whenever you are compiling or packaging software:
 - [Nix.dev — Packaging Existing Software with `stdenv.mkDerivation`](https://nix.dev/tutorials/packaging-existing-software)
 - [Nixpkgs Manual — Standard Environment (`stdenv`) & Build Phases](https://nixos.org/manual/nixpkgs/stable/#chap-stdenv)
 - [Nix Reference Manual — `nix develop` Command](https://nix.dev/manual/nix/stable/command-ref/new-cli/nix3-develop)
+- [Best Way To Manage Project Dependencies | Nix Shells](https://youtu.be/0YBWhSNTgV8)

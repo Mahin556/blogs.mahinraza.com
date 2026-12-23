@@ -664,3 +664,4 @@ Bookmark this table for everyday work:
 - [Nixhub.io — Find Historical Package Versions for Pinning](https://www.nixhub.io/)
 - [direnv + nix-direnv Integration Guide](https://github.com/nix-community/nix-direnv)
 - [Say Goodbye to Containers - Ephemeral Environments with Nix Shell](https://youtu.be/0ulldVwZiKA)
+- [Best Way To Manage Project Dependencies | Nix Shells](https://youtu.be/0YBWhSNTgV8)

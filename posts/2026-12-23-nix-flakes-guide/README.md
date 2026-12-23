@@ -450,3 +450,4 @@ Bookmark these commands for everyday Nix Flakes workflows:
 - [Nix Reference Manual — `nix develop` & `nix shell`](https://nix.dev/manual/nix/stable/command-ref/new-cli/nix3-develop)
 - [Nixhub.io — Search Historical Package Revisions for Flakes](https://www.nixhub.io/)
 - [Say Goodbye to Containers - Ephemeral Environments with Nix Shell](https://youtu.be/0ulldVwZiKA)
+- [Best Way To Manage Project Dependencies | Nix Shells](https://youtu.be/0YBWhSNTgV8)
