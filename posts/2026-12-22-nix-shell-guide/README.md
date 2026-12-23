@@ -656,6 +656,7 @@ Bookmark this table for everyday work:
 
 ## Further Reading & Official Resources
 
+- [Devbox Complete Guide: Reproducible Dev Environments Without Learning Nix](/posts/2026-12-22-devbox-guide)
 - [Nix Flakes Complete Guide: Reproducible Environments, `flake.lock`, and Flakes vs. `nix-shell`](/posts/2026-12-23-nix-flakes-guide)
 - [Nix Package Building Shells Explained: Compiling & Debugging Packages in `nix-shell` and Nix Flakes](/posts/2026-12-23-nix-package-building-shells-guide)
 - [Nix.dev — Ad-Hoc Shell Environments Tutorial](https://nix.dev/tutorials/first-steps/ad-hoc-shell-environments)
